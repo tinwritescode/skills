@@ -6,6 +6,7 @@ Agent skills I use with Claude Code. Each folder is one skill: a `SKILL.md` plus
 |---|---|
 | [pr-tour](#pr-tour) | Turns a PR into a guided review page. Changes are ordered by risk, and each claim is tied to evidence the agent produced itself: tests it ran, mutations it made, code it read. |
 | [rust-best-practices](#rust-best-practices) | Opinionated Rust rules for the smallest code that still scales. Loads by itself when Claude touches `.rs` or `Cargo.toml` files. |
+| [sync-agent-rules](#sync-agent-rules) | Translates `~/.claude/CLAUDE.md` and the docs it links into Codex and Gemini rules, so all three agents follow one standard. |
 
 ## pr-tour
 
@@ -54,10 +55,15 @@ Rust rules I want an agent to follow. They are opinionated: they follow no compa
 
 The skill has `paths: ["**/*.rs", "**/Cargo.toml"]`, so Claude loads it only while working with Rust files.
 
+## sync-agent-rules
+
+Keep `~/.claude/CLAUDE.md` as the one place you edit rules. Run `/sync-agent-rules` and the agent writes `~/.codex/AGENTS.md` and `~/.gemini/GEMINI.md` from it, copying each linked doc too. It rewrites only what the other tools can't follow: a skill becomes a pointer to its `SKILL.md`, a hook becomes the step it ran, an `@import` is inlined for Codex. Old files are kept as `.bak`, and the report lists every line that was dropped.
+
 ## Install
 
 ```sh
 git clone https://github.com/tinwritescode/skills.git ~/Coding/side/skills
 ln -s ~/Coding/side/skills/pr-tour ~/.claude/skills/pr-tour
 ln -s ~/Coding/side/skills/rust-best-practices ~/.claude/skills/rust-best-practices
+ln -s ~/Coding/side/skills/sync-agent-rules ~/.claude/skills/sync-agent-rules
 ```
